@@ -27,7 +27,9 @@
   .stage {
     position: sticky;
     top: 0;
-    height: 100dvh;
+    /* Keep the camera fixed as Safari's toolbars collapse. */
+    height: 100vh;
+    height: 100lvh;
     overflow: hidden;
     background: #e6e6e3;
   }
@@ -54,11 +56,10 @@
     background: #fff;
     border: 1.5px solid #0d0e0b;
   }
-  .world::before {
-    content: "";
+  .backdrop {
     position: absolute;
     inset: calc(-1.1 * var(--R));
-    transform: translateZ(calc((-0.4 - var(--rows)) * var(--zs)));
+
     border-radius: 50%;
     background: repeating-radial-gradient(
       circle,
@@ -66,11 +67,10 @@
       #313628 53px 56px
     );
   }
-  .tile::after {
-    content: "";
+  .shade {
     position: absolute;
-    inset: 0;
-    background: rgb(10 12 8 / var(--shade, 0));
+    inset: calc(-1 * var(--R));
+    background: radial-gradient(closest-side, rgb(10 12 8 / 75%), transparent);
   }
   .slot {
     background: #171914;
@@ -104,7 +104,13 @@
     background: #fff;
     box-shadow: 8px 8px 0 #0d0e0b;
   }
+  .feat .soft {
+    position: absolute;
+    inset: 0;
+    filter: blur(7px) brightness(0.72);
+  }
   .feat .preview {
+    position: relative;
     overflow: hidden;
     background: #10110e;
     border-bottom: 2px solid #0d0e0b;
@@ -133,6 +139,10 @@
   .title {
     position: absolute;
     inset: 0;
+    margin: auto;
+    width: fit-content;
+    height: fit-content;
+    will-change: transform, opacity;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -380,12 +390,13 @@
     letter-spacing: 0.02em;
   }
   @media (max-width: 760px) {
-    .world {
-      top: var(--mobile-center, 50%);
+    .hint {
+      bottom: calc(18px + 100lvh - 100dvh);
     }
     .info {
       gap: 8px;
       bottom: 16px;
+      bottom: calc(16px + 100lvh - 100dvh);
       padding: 14px;
       max-height: calc(100dvh - 170px);
     }

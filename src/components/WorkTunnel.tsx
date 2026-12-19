@@ -84,6 +84,8 @@ export function WorkTunnel() {
       Array.from(root.querySelectorAll<HTMLElement>(selector));
     const stage = one(".stage"),
       world = one(".world"),
+      backdrop = one(".backdrop"),
+      shade = one(".shade"),
       cylinder = one(".cylinder"),
       tunnel = one(".tunnel"),
       hint = one(".hint"),
@@ -93,18 +95,20 @@ export function WorkTunnel() {
     const rows = many(".row"),
       features = many(".feat"),
       docks = many(".slot"),
-      previews = many(".feat img"),
+      previews = many(".feat .soft"),
       cards = many(".info"),
       buttons = many(".chip");
     let frame = 0,
       previous = -1,
+      mobile = false,
+      pitch = 0,
       step = 0,
       radius = 0,
       tileScale = 0,
       perspective = 0;
     function fade(el: HTMLElement, alpha: number) {
       el.style.opacity = String(alpha);
-      el.inert = alpha < 0.5;
+      if (el.inert !== alpha < 0.5) el.inert = alpha < 0.5;
     }
     function draw() {
       frame = 0;
@@ -118,11 +122,9 @@ export function WorkTunnel() {
       const end = clamp((p - 0.9) / 0.07);
       const camera = t * travel;
       hint.style.opacity = String(1 - clamp(t / 0.05));
-      world.style.setProperty(
-        "--mobile-center",
-        `${50 - 11 * clamp(t / 0.1)}%`,
-      );
-      world.style.transform = `translateZ(${camera * step}px)`;
+      // Move the camera with transforms only. Changing top here relayouts the scene.
+      const offset = -pitch * clamp(t / 0.1);
+      world.style.transform = `translate3d(0, ${offset}px, ${camera * step}px)`;
       cylinder.style.transform = `rotateZ(${t * 40}deg)`;
       tunnel.style.opacity = String(1 - end);
       const leave = clamp(t / 0.09);
@@ -130,13 +132,19 @@ export function WorkTunnel() {
       title.style.transform = `scale(${1 + leave * leave * 3})`;
       fade(hud, clamp((t - 0.05) / 0.05) * (1 - end));
       fade(outro, end);
+      // A single shaded plane behind the previews replaces per-frame repaints
+      // of every wall tile. The back plate masks rows beyond the mobile horizon.
+      const horizon = mobile
+        ? Math.min(rowCount + 0.4, camera + 9)
+        : rowCount + 0.4;
+      backdrop.style.transform = `translateZ(${-horizon * step}px)`;
+      shade.style.transform = `translateZ(${-(camera + 3) * step}px)`;
       rows.forEach((row, i) => {
-        row.style.setProperty(
-          "--shade",
-          String(0.8 * clamp((i - camera - 2) / 10)),
-        );
-        row.style.visibility =
-          (camera - i - 1) * step > perspective * 0.85 ? "hidden" : "";
+        const behind =
+          (camera - i - 1) * step > perspective * (mobile ? 0.58 : 0.85);
+        const visibility = behind || i + 0.5 > horizon ? "hidden" : "";
+        if (row.style.visibility !== visibility)
+          row.style.visibility = visibility;
       });
       features.forEach((feature, i) => {
         const distance = depth(i) - camera;
@@ -156,9 +164,7 @@ export function WorkTunnel() {
           const scale = tileScale * docked + lift;
           feature.style.transform = `translate3d(${x}px, ${y}px, ${z}px) scale(${scale})`;
           feature.style.opacity = String(ease(lift / 0.24));
-          previews[i].style.filter = docked
-            ? `blur(${docked * 9}px) brightness(${1 - docked * 0.28})`
-            : "none";
+          previews[i].style.opacity = String(docked);
         }
         fade(cards[i], alpha);
         cards[i].style.transform = `translateY(${(1 - alpha) * 24}px)`;
@@ -171,6 +177,8 @@ export function WorkTunnel() {
     }
     function resize() {
       const style = getComputedStyle(world);
+      mobile = window.matchMedia("(max-width: 760px)").matches;
+      pitch = mobile ? stage.clientHeight * 0.11 : 0;
       step = parseFloat(style.getPropertyValue("--zs"));
       radius = parseFloat(style.getPropertyValue("--R"));
       tileScale = docks[0].offsetWidth / features[0].offsetWidth;
@@ -194,19 +202,20 @@ export function WorkTunnel() {
       id="work"
       className="work-tunnel"
       ref={scene}
-      style={
-        { "--rows": rowCount, "--projects": PROJECTS.length } as CSSProperties
-      }
+      style={{ "--projects": PROJECTS.length } as CSSProperties}
       aria-label="Selected work"
     >
       <div className="stage">
         <div className="tunnel" aria-hidden="true">
           <div className="world">
+            <div className="backdrop" />
+            <div className="shade" />
             <div className="cylinder">{walls}</div>
             {PROJECTS.map((p) => (
               <div className="feat" key={p.url}>
                 <div className="preview">
                   <img src={p.shot} alt="" />
+                  <img className="soft" src={p.shot} alt="" />
                 </div>
                 <div className="cap mono">
                   <span>

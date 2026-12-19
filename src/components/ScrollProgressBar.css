@@ -3,8 +3,10 @@
   top: 0;
   left: 0;
   z-index: 60;
-  width: 0;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
   height: 2px;
   background: var(--accent);
-  will-change: width;
+  will-change: transform;
 }

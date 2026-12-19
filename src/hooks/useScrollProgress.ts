@@ -12,7 +12,8 @@ export function useScrollProgress() {
       const el = ref.current;
       if (!el) return;
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      el.style.width = max > 0 ? `${(window.scrollY / max) * 100}%` : "0%";
+      const progress = max > 0 ? Math.max(0, Math.min(1, window.scrollY / max)) : 0;
+      el.style.transform = `scaleX(${progress})`;
     };
 
     // Scroll fires far more often than the screen refreshes, and this writes a
