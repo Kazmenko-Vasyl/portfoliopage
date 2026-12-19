@@ -81,38 +81,37 @@ export interface Tier {
 // Edit these to taste — this array is the only place prices live.
 export const PRICING: Tier[] = [
   {
-    name: "Website",
-    from: "$800",
-    blurb: "A site that explains the business and brings the enquiries in.",
+    name: "Simple site",
+    from: "$150",
+    blurb: "A few sections that say who you are and how to reach you.",
     includes: [
-      "Designed around your brand, not a template",
+      "One page, or a handful of sections",
       "Your words and photos, arranged properly",
-      "Set up for Google and local search",
-      "Live in about two weeks",
+      "Set up for Google and link previews",
+      "Live in about a week",
     ],
   },
   {
-    name: "Site that does the work",
-    from: "$2,500",
-    blurb: "When the site has to take money, fill a calendar or run a catalogue.",
+    name: "Business website",
+    from: "$450",
+    blurb: "The full site — everything a customer needs before they get in touch.",
     includes: [
-      "Payments, bookings or an online store",
-      "An admin area you run it from",
-      "Automatic confirmations and notifications",
-      "Built to add products, pages and features later",
+      "Several pages, designed for your brand",
+      "Local search and analytics from day one",
+      "Contact and enquiry forms",
+      "You can edit the content yourself",
     ],
     featured: true,
   },
   {
-    name: "Custom system",
-    from: "$6,000",
-    blurb:
-      "Software built for how your business actually works — when nothing off the shelf fits.",
+    name: "Store or booking",
+    from: "$1,000",
+    blurb: "When the site has to take money or manage a calendar.",
     includes: [
-      "CRMs, portals, internal tools, scheduling platforms",
-      "Accounts, roles and permissions",
-      "Reporting you can act on",
-      "Built to be handed over, extended and maintained",
+      "Payments, availability or a product catalogue",
+      "An admin area to run it day to day",
+      "Automatic confirmation emails",
+      "Built to add products and pages later",
     ],
   },
 ];
