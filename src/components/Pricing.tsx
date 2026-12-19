@@ -20,7 +20,7 @@ export function Pricing() {
             <p className="pricing__tier-name">{tier.name}</p>
 
             <p className="pricing__price">
-              <span className="pricing__from">from</span>
+              {!tier.from.endsWith("+") && <span className="pricing__from">from</span>}
               <span className="pricing__amount">{tier.from}</span>
             </p>
 

@@ -93,7 +93,7 @@ export const PRICING: Tier[] = [
   },
   {
     name: "Business website",
-    from: "$450",
+    from: "$500",
     blurb: "The full site — everything a customer needs before they get in touch.",
     includes: [
       "Several pages, designed for your brand",
@@ -105,7 +105,7 @@ export const PRICING: Tier[] = [
   },
   {
     name: "Store or booking",
-    from: "$1,000",
+    from: "$1,000+",
     blurb: "When the site has to take money or manage a calendar.",
     includes: [
       "Payments, availability or a product catalogue",
