@@ -3,24 +3,25 @@ import { Reveal } from "./Reveal";
 
 const CARDS = [
   {
-    eyebrow: "who you are hiring",
+    eyebrow: "build your brand",
     delay: 0,
     body: (
       <>
-        By day I build payments software at <span className="short-version__accent">Fiserv</span> —
-        where a slow page costs real money. Your site is held to the same standard.
+        I start with a question. <span className="short-version__accent">Why do customers choose you?</span>{" "}
+        We use that answer to shape how your business looks and sounds online, from
+        the first headline to the checkout page.
       </>
     ),
   },
   {
-    eyebrow: "how it works",
+    eyebrow: "solve complex problems",
     delay: 0.08,
-    body: "You deal with me, start to finish. No account managers, no handoffs, and no template you will outgrow in a year.",
+    body: "When bookings, payments and customer records live in separate places, your team has to keep them in sync. I connect those systems and build in controls for who can access customer data and how you track SMS consent.",
   },
   {
-    eyebrow: "what you end up with",
+    eyebrow: "make room to grow",
     delay: 0.16,
-    body: "A site designed around your business — not a template with your logo on it — that loads fast, you can update yourself, and turns up when people search.",
+    body: "For Löyly USA, I connected availability, payments and confirmations in one booking system. Customers can book on their own, so the team can take more reservations without handling each one by hand.",
   },
 ];
 
@@ -35,7 +36,7 @@ export function ShortVersion() {
     <section className="short-version">
       <div className="short-version__intro">
         <p className="short-version__eyebrow">01 / the short version</p>
-        <h2 className="short-version__title">Made to look good. Built to work.</h2>
+        <h2 className="short-version__title">From your first customer to your next thousand.</h2>
       </div>
 
       <div className="short-version__cards">

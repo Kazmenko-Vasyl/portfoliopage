@@ -1,3 +1,5 @@
+import { PHONE_HREF, SCROLL_RESPONSE } from "../../data/site";
+
 interface Props {
   text: string;
   /** How many leading characters are written. */
@@ -13,12 +15,19 @@ interface Props {
  * underneath the caret.
  */
 export function HeroStatement({ text, written }: Props) {
+  const complete = written === text.length;
   return (
-    <div className="hero__statement" aria-hidden="true">
+    <div className="hero__statement" aria-hidden={!complete}>
       <p className="hero__statement-text">
         {text.slice(0, written)}
         {written > 0 && <span className="hero__caret" />}
         <span className="hero__ghost">{text.slice(written)}</span>
+        <a
+          className="hero__thought"
+          href={complete ? PHONE_HREF.replace(/^tel:/, "sms:") : undefined}
+        >
+          {SCROLL_RESPONSE} <span aria-hidden="true">↗</span>
+        </a>
       </p>
     </div>
   );

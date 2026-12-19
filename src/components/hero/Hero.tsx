@@ -1,6 +1,6 @@
 import "./Hero.css";
 import { useEffect, useState } from "react";
-import { HERO_BACKDROP, NAME, ROLE, TAGLINE } from "../../data/site";
+import { HERO_BACKDROP, NAME, ROLE, SCROLL_HEADLINE, TAGLINE } from "../../data/site";
 import { useCodeRainReveal } from "../../hooks/useCodeRainReveal";
 import { useHeroProgress } from "../../hooks/useHeroProgress";
 import { Reveal } from "../Reveal";
@@ -10,7 +10,7 @@ import { HeroName } from "./HeroName";
 import { HeroStatement } from "./HeroStatement";
 
 export function Hero() {
-  const { trackRef, heroRef, written } = useHeroProgress(TAGLINE.length);
+  const { trackRef, heroRef, written } = useHeroProgress(SCROLL_HEADLINE.length);
   const { canvasRef, ringRef } = useCodeRainReveal(heroRef);
   const [openId, setOpenId] = useState<string | null>(null);
 
@@ -47,7 +47,7 @@ export function Hero() {
 
         {open && <CapabilityPanel capability={open} onClose={() => setOpenId(null)} />}
 
-        <HeroStatement text={TAGLINE} written={written} />
+        <HeroStatement text={SCROLL_HEADLINE} written={written} />
 
         <div ref={ringRef} className="hero__ring">
           <span className="hero__ring-label">under the hood</span>
@@ -97,8 +97,9 @@ export function Hero() {
             <Reveal delay={0.12} className="hero__aside-wrap">
               <div className="hero__aside">
                 <p className="hero__desc">
-                  Payments software at Fiserv by day, websites for businesses by night. Designed
-                  properly, quick on a phone, and easy for you to keep up to date.
+                  I build websites and custom systems that let customers book online,
+                  pay and get SMS reminders. I work with you to plan for your industry’s
+                  compliance requirements from day one.
                 </p>
                 <div className="hero__ctas">
                   <a href="#work" className="hero__cta hero__cta--primary">

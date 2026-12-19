@@ -2,8 +2,8 @@ import "./Toolkit.css";
 
 const GROUPS = [
   {
-    label: "the site",
-    items: ["Designed for your brand", "Fast on a phone", "Easy for you to edit", "Yours to keep"],
+    label: "what gets built",
+    items: ["Designed for your brand", "Fast on a phone", "Easy for you to run", "Yours to keep"],
   },
   {
     label: "getting found",
@@ -15,7 +15,7 @@ const GROUPS = [
   },
   {
     label: "under the hood",
-    items: ["TypeScript & React", "Secure hosting", "Backups", "Accessible by default"],
+    items: ["TypeScript & React", "Databases & payments", "Secure hosting and backups", "Accessible by default"],
   },
 ];
 

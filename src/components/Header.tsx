@@ -55,7 +55,7 @@ export function Header() {
       <div className="header__brand">
         <span className="header__dot" />
         <span className="header__name">{NAME}</span>
-        <span>/ web design &amp; development</span>
+        <span>/ software &amp; web development</span>
       </div>
 
       <nav className="header__nav">

@@ -1,8 +1,19 @@
 import "./SelectedWork.css";
 import { PROJECTS, type Project } from "../data/site";
 import { Reveal } from "./Reveal";
+import { useSyncExternalStore } from "react";
+import { WorkTunnel } from "./WorkTunnel";
+
+const staticLayout = window.matchMedia("(prefers-reduced-motion: reduce), (max-height: 540px)");
+function subscribe(update: () => void) {
+  staticLayout.addEventListener("change", update);
+  return () => staticLayout.removeEventListener("change", update);
+}
 
 export function SelectedWork() {
+  const showList = useSyncExternalStore(subscribe, () => staticLayout.matches);
+  if (!showList) return <WorkTunnel />;
+
   return (
     <section id="work" className="selected-work">
       <div className="selected-work__head">
@@ -11,7 +22,7 @@ export function SelectedWork() {
           <br />
           WORK
         </h2>
-        <p className="selected-work__eyebrow">02 / three businesses online</p>
+        <p className="selected-work__eyebrow">02 / client projects</p>
       </div>
 
       {PROJECTS.map((project, i) => {

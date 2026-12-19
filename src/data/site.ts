@@ -5,7 +5,9 @@ export const BUSINESS = "Kazmenko Web Development";
 /** Where the business profile says it works. */
 export const AREA = "Feasterville-Trevose, PA";
 export const ROLE = "software developer @ fiserv";
-export const TAGLINE = "I design and build websites that look sharp and work hard.";
+export const TAGLINE = "I help you build your brand and scale your business.";
+export const SCROLL_HEADLINE = "What’s the idea you can’t stop thinking about?";
+export const SCROLL_RESPONSE = "Text me the rough version";
 
 /** Decorative backdrop behind the hero, sitting under the code-rain reveal. */
 export const HERO_BACKDROP = "/hero.webp";
@@ -15,6 +17,7 @@ export const PORTRAIT = "/portrait.webp";
 
 export interface Project {
   index: string;
+  shortTitle?: string;
   title: string;
   description: string;
   tags: string[];
@@ -28,28 +31,40 @@ export const PROJECTS: Project[] = [
     index: "001",
     title: "Woodi Bed",
     description:
-      "A Philadelphia woodworking studio that needed a storefront worthy of the craft. Loads in a quarter of a second, works on any phone, and takes new collections without a redesign.",
-    tags: ["online store", "mobile-first", "fast"],
+      "A Philadelphia woodworking studio that needed a storefront worthy of the craft. A product catalogue they add to themselves, a quarter-second load, and room to grow without a redesign.",
+    tags: ["online store", "product catalogue", "fast"],
     url: "https://woodi-bed.com/",
     shot: "/work-woodi.webp",
   },
   {
     index: "002",
     title: "Löyly USA",
+    shortTitle: "Löyly",
     description:
-      "A rental business that lives or dies on bookings. Clear pricing, simple dates, and a short path from landing on the page to reserving a day.",
-    tags: ["bookings", "landing page", "photography"],
+      "A rental business that lives or dies on bookings. Real availability, card payments, automatic confirmations, and an admin area the owners run it from — a booking platform, not a page with a form on it.",
+    tags: ["booking platform", "payments", "admin area"],
     url: "https://www.loylyusa.com/",
     shot: "/work-loyly.webp",
   },
   {
     index: "003",
     title: "Marchuk Law",
+    shortTitle: "Marchuk",
     description:
       "A law firm where trust is the entire pitch. Plain structure, credible design, and two clicks from visitor to booked consultation.",
     tags: ["lead generation", "local search"],
     url: "https://www.marchuklaw.com/",
     shot: "/work-marchuk.webp",
+  },
+  {
+    index: "004",
+    title: "Improve LLC",
+    shortTitle: "Improve",
+    description:
+      "Philadelphia families can explore in-person and virtual therapy for their children and apply online. Parents and guardians can opt in to session updates by text or email.",
+    tags: ["pediatric therapy", "online applications", "SMS updates"],
+    url: "https://improve.llc/",
+    shot: "/work-improve.webp",
   },
 ];
 
@@ -66,37 +81,38 @@ export interface Tier {
 // Edit these to taste — this array is the only place prices live.
 export const PRICING: Tier[] = [
   {
-    name: "Simple site",
-    from: "$150",
-    blurb: "A few sections that say who you are and how to reach you.",
+    name: "Website",
+    from: "$800",
+    blurb: "A site that explains the business and brings the enquiries in.",
     includes: [
-      "One page, or a handful of sections",
+      "Designed around your brand, not a template",
       "Your words and photos, arranged properly",
-      "Set up for Google and link previews",
-      "Live in about a week",
+      "Set up for Google and local search",
+      "Live in about two weeks",
     ],
   },
   {
-    name: "Business website",
-    from: "$450",
-    blurb: "The full site — everything a customer needs before they get in touch.",
+    name: "Site that does the work",
+    from: "$2,500",
+    blurb: "When the site has to take money, fill a calendar or run a catalogue.",
     includes: [
-      "Several pages, designed for your brand",
-      "Local search and analytics from day one",
-      "Contact and enquiry forms",
-      "You can edit the content yourself",
+      "Payments, bookings or an online store",
+      "An admin area you run it from",
+      "Automatic confirmations and notifications",
+      "Built to add products, pages and features later",
     ],
     featured: true,
   },
   {
-    name: "Store or booking",
-    from: "$1,000",
-    blurb: "When the site has to take money or manage a calendar.",
+    name: "Custom system",
+    from: "$6,000",
+    blurb:
+      "Software built for how your business actually works — when nothing off the shelf fits.",
     includes: [
-      "Payments, availability or a product catalogue",
-      "An admin area to run it day to day",
-      "Automatic confirmation emails",
-      "Built to add products and pages later",
+      "CRMs, portals, internal tools, scheduling platforms",
+      "Accounts, roles and permissions",
+      "Reporting you can act on",
+      "Built to be handed over, extended and maintained",
     ],
   },
 ];
@@ -112,8 +128,8 @@ export const PRICING_PROMISES: string[] = [
 /** The "person behind it" facts grid. */
 export const FACTS: { label: string; value: string }[] = [
   { label: "day job", value: "Software developer at Fiserv" },
-  { label: "i build", value: "Websites, start to finish" },
-  { label: "so far", value: "Furniture, sauna rental, law" },
+  { label: "i build", value: "Websites and custom software" },
+  { label: "so far", value: "Retail, rentals, law, nonprofit" },
   { label: "you get", value: "One developer, start to finish" },
 ];
 
@@ -122,7 +138,7 @@ export const PHONE = "267-902-9839";
 export const PHONE_HREF = "tel:+12679029839";
 
 export const CONTACT = {
-  email: "kazmenkovasya@gmail.com",
+  email: "kazmenkodevsolution@gmail.com",
   github: "https://github.com/Kazmenko-Vasyl",
   linkedin: "https://www.linkedin.com/in/vasyl-kazmenko-4172ab1a6/",
 };

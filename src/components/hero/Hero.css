@@ -472,6 +472,29 @@
   pointer-events: none;
 }
 
+.hero__thought {
+  display: block;
+  width: fit-content;
+  opacity: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 0.06em;
+  margin-top: 1em;
+  color: var(--accent);
+  font-size: 0.65em;
+  letter-spacing: -0.02em;
+  transition: opacity 0.25s ease;
+}
+
+.hero__thought[href] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.hero__thought[href]:hover {
+  color: white;
+}
+
 .hero__statement-text {
   margin: 0;
   max-width: 19ch;
