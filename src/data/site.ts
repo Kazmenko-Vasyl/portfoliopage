@@ -82,7 +82,7 @@ export interface Tier {
 export const PRICING: Tier[] = [
   {
     name: "Simple site",
-    from: "$150",
+    from: "$200",
     blurb: "A few sections that say who you are and how to reach you.",
     includes: [
       "One page, or a handful of sections",
