@@ -1,9 +1,9 @@
 /* The accent is the section's ground, not a shape drawn on top of it. */
 .about-page {
   position: relative;
-  height: 100vh;
-  min-height: 640px;
-  max-height: 1000px;
+  height: 88vh;
+  min-height: 560px;
+  max-height: 880px;
   background: var(--accent);
   overflow: hidden;
   border-bottom: 1px solid var(--ink);
@@ -18,7 +18,7 @@
   top: 0;
   bottom: 0;
   left: 0;
-  width: 54%;
+  width: 47%;
   height: 100%;
   object-fit: cover;
   /* favour his face over the pavement when the crop tightens */
@@ -29,7 +29,7 @@
 .about-page__panel {
   position: relative;
   margin-left: auto;
-  width: 46%;
+  width: 53%;
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -91,8 +91,7 @@
 }
 
 @media (max-width: 900px) {
-  /* Stacked: photo across the top, still bleeding to three edges, with the
-     diagonal now running along its foot. */
+  /* Inset the portrait so the subject also scales down on narrow screens. */
   .about-page {
     height: auto;
     max-height: none;
@@ -103,10 +102,11 @@
 
   .about-page__photo {
     position: relative;
-    width: 100%;
-    height: 46vh;
-    min-height: 280px;
-    object-position: 52% 24%;
+    width: 90%;
+    margin: 5% auto 0;
+    height: 40vh;
+    min-height: 250px;
+    object-position: 52% 12%;
     clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
   }
 

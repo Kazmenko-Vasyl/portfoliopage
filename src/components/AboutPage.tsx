@@ -2,7 +2,7 @@ import "./AboutPage.css";
 import { FACTS, PORTRAIT } from "../data/site";
 
 /**
- * Full-bleed split: the photograph runs to three edges of the section and the
+ * On desktop, the photograph runs to three edges of the section and the
  * diagonal is where it meets the accent panel, so the two halves interlock
  * instead of a rectangle floating over a decorative wedge behind it.
  */
