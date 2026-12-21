@@ -175,6 +175,56 @@ export function WorkTunnel() {
     function schedule() {
       if (!frame) frame = requestAnimationFrame(draw);
     }
+
+    // Accumulate repeats so holding Down doesn't restart a smooth scroll on every key.
+    let keyFrame = 0;
+    let destination = 0;
+    let lastTick = 0;
+    function stopKeys() {
+      cancelAnimationFrame(keyFrame);
+      keyFrame = 0;
+    }
+    function advance(now: number) {
+      const elapsed = Math.max(0, now - lastTick);
+      lastTick = now;
+      const remaining = destination - window.scrollY;
+      const step = Math.max(1, remaining * (1 - Math.exp(-elapsed / 45)));
+      window.scrollTo({
+        top: Math.min(destination, window.scrollY + step),
+        behavior: "instant",
+      });
+      keyFrame = remaining > step ? requestAnimationFrame(advance) : 0;
+    }
+    function onKey(event: KeyboardEvent) {
+      if (
+        event.key !== "ArrowDown" ||
+        event.defaultPrevented ||
+        event.altKey ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey ||
+        document.body.style.overflow === "hidden" ||
+        (event.target instanceof HTMLElement &&
+          (event.target.isContentEditable ||
+            event.target.closest(
+              "input, textarea, select, [role='slider'], [role='listbox'], dialog",
+            )))
+      ) {
+        stopKeys();
+        return;
+      }
+      const bounds = root.getBoundingClientRect();
+      const available = bounds.bottom - stage.clientHeight;
+      if (bounds.top > 0.5 || available < 1) return;
+      event.preventDefault();
+      // 1.5 times the usual 40 CSS pixels, limited to the pinned section.
+      const start = keyFrame ? destination : window.scrollY;
+      destination = Math.min(window.scrollY + available, start + 60);
+      if (!keyFrame) {
+        lastTick = performance.now();
+        keyFrame = requestAnimationFrame(advance);
+      }
+    }
     function resize() {
       const style = getComputedStyle(world);
       mobile = window.matchMedia("(max-width: 760px)").matches;
@@ -190,8 +240,15 @@ export function WorkTunnel() {
     observer.observe(stage);
     observer.observe(root);
     resize();
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("wheel", stopKeys, { passive: true });
+    window.addEventListener("pointerdown", stopKeys);
     window.addEventListener("scroll", schedule, { passive: true });
     return () => {
+      stopKeys();
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("wheel", stopKeys);
+      window.removeEventListener("pointerdown", stopKeys);
       observer.disconnect();
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", schedule);
