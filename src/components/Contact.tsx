@@ -1,38 +1,45 @@
 import "./Contact.css";
-import { AREA, BUSINESS, CONTACT, NAME, PHONE, PHONE_HREF } from "../data/site";
+import { AREA, BUSINESS, CONTACT, NAME, PHONE, PHONE_HREF, SMS_HREF } from "../data/site";
 
 export function Contact() {
-  const year = new Date().getFullYear();
-
   return (
-    <section id="contact" className="contact">
+    <section id="contact" className="contact" aria-labelledby="contact-title">
       <p className="contact__eyebrow">05 / contact</p>
-      <h2 className="contact__title">Need a website for your business?</h2>
-
+      <div className="contact__invite">
+        <h2 id="contact-title" className="contact__title">
+          What’s been
+          <br />
+          living in your
+          <br />
+          head?
+        </h2>
+        <div className="contact__reply">
+          <p>Let’s build it.</p>
+          <span>
+            Send me a sketch, a voice note, or a few words about the idea. You’ll hear back from me,
+            Vasyl.
+          </span>
+          <a href={SMS_HREF} className="contact__text">
+            Text me your idea <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
       <div className="contact__links">
-        <a href={PHONE_HREF} className="contact__link contact__link--primary">
-          call or text {PHONE}
+        <a href={PHONE_HREF}>Call {PHONE}</a>
+        <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+        <a href={CONTACT.linkedin} target="_blank" rel="noreferrer">
+          LinkedIn ↗
         </a>
-        <a href={`mailto:${CONTACT.email}`} className="contact__link contact__link--primary">
-          {CONTACT.email}
-        </a>
-        <a href={CONTACT.github} className="contact__link" target="_blank" rel="noreferrer">
-          github
-        </a>
-        <a href={CONTACT.linkedin} className="contact__link" target="_blank" rel="noreferrer">
-          linkedin
+        <a href={CONTACT.github} target="_blank" rel="noreferrer">
+          GitHub ↗
         </a>
       </div>
-
       <div className="contact__footer">
+        <a href={CONTACT.google} target="_blank" rel="noopener noreferrer">
+          {BUSINESS} · {AREA} · View on Google ↗
+        </a>
         <span>
-          {BUSINESS} — {AREA} ·{" "}
-          <a href={PHONE_HREF} className="contact__footer-phone">
-            {PHONE}
-          </a>
-        </span>
-        <span>
-          {NAME} · built by hand · {year}
+          {NAME} · {new Date().getFullYear()}
         </span>
       </div>
     </section>

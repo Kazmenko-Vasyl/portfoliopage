@@ -90,7 +90,8 @@ export function useHeroProgress(charCount: number): HeroProgress {
       // attribute to keep Header decoupled from the hero, and gated on the
       // track still being in view — otherwise the header stays inverted over
       // the white sections below, where `dark` remains pinned at 1.
-      document.documentElement.dataset.heroDark = box.bottom > 0 && inverted ? "1" : "0";
+      const mistMidpoint = Math.min(window.innerHeight * 0.145, 155);
+      document.documentElement.dataset.heroDark = box.bottom > 36 + mistMidpoint && inverted ? "1" : "0";
     };
 
     const onScroll = () => {

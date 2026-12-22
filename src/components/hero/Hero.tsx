@@ -8,6 +8,7 @@ import { CAPABILITIES } from "./capabilities";
 import { CapabilityPanel } from "./CapabilityPanel";
 import { HeroName } from "./HeroName";
 import { HeroStatement } from "./HeroStatement";
+import { NeonMist } from "./NeonMist";
 
 export function Hero() {
   const { trackRef, heroRef, written } = useHeroProgress(SCROLL_HEADLINE.length);
@@ -115,6 +116,7 @@ export function Hero() {
           </div>
         </div>
       </section>
+      <NeonMist />
     </div>
   );
 }

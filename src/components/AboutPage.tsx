@@ -1,20 +1,15 @@
 import "./AboutPage.css";
-import { FACTS, PORTRAIT } from "../data/site";
+import { BUSINESS, CONTACT, FACTS, GOOGLE_REVIEWS, PORTRAIT } from "../data/site";
 
-/**
- * On desktop, the photograph runs to three edges of the section and the
- * diagonal is where it meets the accent panel, so the two halves interlock
- * instead of a rectangle floating over a decorative wedge behind it.
- */
 export function AboutPage() {
   return (
-    <section className="about-page">
+    <section id="about" className="about-page">
       <img
         className="about-page__photo"
         src={PORTRAIT}
         alt="Vasyl Kazmenko"
-        width={900}
-        height={1200}
+        width={1122}
+        height={1402}
         loading="lazy"
         decoding="async"
       />
@@ -31,6 +26,24 @@ export function AboutPage() {
             </div>
           ))}
         </dl>
+        <a
+          className="about-page__profile"
+          href={CONTACT.google}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Read reviews for ${BUSINESS}, rated ${GOOGLE_REVIEWS.rating.toFixed(1)} out of 5 across ${GOOGLE_REVIEWS.count} reviews`}
+        >
+          <strong>{GOOGLE_REVIEWS.rating.toFixed(1)}</strong>
+          <span>
+            <span className="about-page__stars" aria-hidden="true">
+              {"★".repeat(Math.round(GOOGLE_REVIEWS.rating))}
+            </span>
+            {GOOGLE_REVIEWS.count} Google reviews
+          </span>
+          <span className="about-page__profile-link">
+            Read reviews <span aria-hidden="true">↗</span>
+          </span>
+        </a>
       </div>
     </section>
   );

@@ -60,6 +60,11 @@
   color: var(--ink);
 }
 
+:root[data-hero-dark="1"] .header__brand,
+:root[data-hero-dark="1"] .header__name {
+  color: white;
+}
+
 /* Over the hero's veil the page is already near-black, so the chip would just
    be a dark square on dark — drop it and let the lime carry itself. */
 :root[data-hero-dark="1"] .header__nav a {

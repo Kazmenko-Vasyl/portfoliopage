@@ -31,7 +31,7 @@
     height: 100vh;
     height: 100lvh;
     overflow: hidden;
-    background: #e6e6e3;
+    background: #ece8f3;
   }
   .tunnel {
     position: absolute;
@@ -63,8 +63,8 @@
     border-radius: 50%;
     background: repeating-radial-gradient(
       circle,
-      #10110e 0 52px,
-      #313628 53px 56px
+      var(--midnight) 0 52px,
+      #593782 53px 56px
     );
   }
   .shade {
@@ -92,8 +92,11 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #c8ff3d;
+    background: var(--cyan);
     font-size: calc(var(--tw) * 0.085);
+  }
+  .row:nth-child(even) .tile .w {
+    background: var(--neon-pink);
   }
   .feat {
     position: absolute;
@@ -284,7 +287,7 @@
     opacity: 0;
     pointer-events: none;
     padding: 0 24px;
-    background: #e6e6e3;
+    background: #ece8f3;
   }
   .outro .big {
     font-size: min(12vw, 96px);
@@ -374,7 +377,7 @@
     box-shadow: 5px 5px 0 #0d0e0b;
   }
   .head {
-    background: #e6e6e3;
+    background: #ece8f3;
     padding: 5px;
   }
   .info {

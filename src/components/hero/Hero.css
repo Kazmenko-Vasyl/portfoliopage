@@ -20,7 +20,6 @@
   min-height: 560px;
   overflow: hidden;
   background: var(--bg-panel);
-  border-bottom: 1px solid #e3e3de;
 }
 
 .hero__backdrop {
@@ -37,12 +36,10 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.52) 0%,
-    rgba(255, 255, 255, 0.3) 45%,
-    rgba(255, 255, 255, 0.84) 100%
-  );
+  background:
+    radial-gradient(ellipse at 8% 22%, #57d9ff45, transparent 48%),
+    radial-gradient(ellipse at 94% 35%, #ff57b940, transparent 54%),
+    linear-gradient(180deg, #ffffff88, #8755df18 48%, #ffffffde);
 }
 
 .hero__rain {
@@ -54,13 +51,32 @@
   pointer-events: none;
 }
 
-/* Fades up as the hero scrolls, dimming everything except the name (z-index 4)
-   and any open panel (z-index 5). */
+.hero-track__mist {
+  display: none;
+}
+
+/* The reduced-motion layout skips the entire dark transition. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-track__mist {
+    display: block;
+    width: 100%;
+    position: absolute;
+    inset: auto 0 0;
+    height: min(29vh, 310px);
+    pointer-events: none;
+    background: url("/neon-mist.webp") center bottom / max(100%, 85vh) 100% no-repeat;
+  }
+}
+
 .hero__veil {
   position: absolute;
   inset: 0;
   z-index: 3;
-  background: var(--ink);
+  background:
+    radial-gradient(ellipse 52% 58% at 0% 88%, #ff429e30, transparent 95%),
+    radial-gradient(ellipse 48% 56% at 98% 6%, #6550f534, transparent 95%),
+    radial-gradient(ellipse 30% 48% at 100% 15%, #49caff1c, transparent),
+    var(--ink);
   opacity: var(--hero-veil);
   pointer-events: none;
   will-change: opacity;
@@ -130,7 +146,7 @@
   font-size: 9px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--accent-ink);
+  color: var(--midnight);
   white-space: nowrap;
 }
 
@@ -253,7 +269,7 @@
   font-size: 10px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--accent-ink);
+  color: var(--midnight);
 }
 
 .hero__chips-hint--touch {
@@ -293,12 +309,9 @@
   font-weight: 900;
   color: var(--ink);
   text-transform: uppercase;
-  -webkit-text-stroke: 1px rgba(200, 255, 61, 0.85);
-  paint-order: stroke fill;
   text-shadow:
-    -5px 5px 0 rgba(200, 255, 61, 0.9),
-    3px -3px 0 rgba(200, 255, 61, 0.35),
-    0 0 26px rgba(200, 255, 61, 0.55);
+    -0.025em 0.02em var(--cyan),
+    0.025em -0.02em var(--neon-pink);
 }
 
 .hero__tagline {
@@ -314,18 +327,12 @@
   transition: color 0.3s;
 }
 
-/* The tagline shares the name's z-index 4, so it clears the veil and has to
-   invert with it — the name's own flip is handled in useHeroScroll. */
-:root[data-hero-dark="1"] .hero__tagline {
-  color: #ffffff;
-}
-
 .hero__aside {
   opacity: var(--hero-aside);
   font-family: var(--font-mono);
   font-size: 12px;
   line-height: 1.7;
-  color: var(--text-dim);
+  color: var(--text);
   max-width: 360px;
 }
 
@@ -377,7 +384,7 @@
   text-transform: uppercase;
   /* A step darker than the other faint labels: this one sits over the hero's
      scrim, which is lighter than the page behind everything else. */
-  color: var(--text-dim);
+  color: var(--text);
 }
 
 @media (max-width: 760px) {

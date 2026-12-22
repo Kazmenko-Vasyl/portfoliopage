@@ -1,4 +1,4 @@
-import { PHONE_HREF, SCROLL_RESPONSE } from "../../data/site";
+import { SMS_HREF, SCROLL_RESPONSE } from "../../data/site";
 
 interface Props {
   text: string;
@@ -24,7 +24,7 @@ export function HeroStatement({ text, written }: Props) {
         <span className="hero__ghost">{text.slice(written)}</span>
         <a
           className="hero__thought"
-          href={complete ? PHONE_HREF.replace(/^tel:/, "sms:") : undefined}
+          href={complete ? SMS_HREF : undefined}
         >
           {SCROLL_RESPONSE} <span aria-hidden="true">↗</span>
         </a>

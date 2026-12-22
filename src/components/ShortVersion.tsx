@@ -1,4 +1,5 @@
 import "./ShortVersion.css";
+import { PROJECTS } from "../data/site";
 import { Reveal } from "./Reveal";
 
 const CARDS = [
@@ -7,21 +8,16 @@ const CARDS = [
     delay: 0,
     body: (
       <>
-        I start with a question. <span className="short-version__accent">Why do customers choose you?</span>{" "}
-        We use that answer to shape how your business looks and sounds online, from
-        the first headline to the checkout page.
+        <span className="short-version__accent">Why do customers choose you?</span> We use that
+        answer to shape how your business looks and sounds online, from the first headline to the
+        checkout page.
       </>
     ),
   },
   {
-    eyebrow: "solve complex problems",
+    eyebrow: "design the experience",
     delay: 0.08,
-    body: "When bookings, payments and customer records live in separate places, your team has to keep them in sync. I connect those systems and build in controls for who can access customer data and how you track SMS consent.",
-  },
-  {
-    eyebrow: "make room to grow",
-    delay: 0.16,
-    body: "For Löyly USA, I connected availability, payments and confirmations in one booking system. Customers can book on their own, so the team can take more reservations without handling each one by hand.",
+    body: "What should someone be able to do on your site at 10 p.m., long after you’ve closed? I build the parts that make it possible, from taking a deposit to sending a booking confirmation.",
   },
 ];
 
@@ -32,6 +28,7 @@ const STATS = [
 ];
 
 export function ShortVersion() {
+  const loyly = PROJECTS.find((project) => project.title === "Löyly USA");
   return (
     <section className="short-version">
       <div className="short-version__intro">
@@ -56,6 +53,35 @@ export function ShortVersion() {
           ))}
         </div>
       </div>
+      {loyly && (
+        <article id="loyly" className="booking-story" aria-labelledby="booking-title">
+          <div className="booking-story__image">
+            <img
+              src={loyly.shot}
+              alt="Löyly USA’s mobile sauna rental homepage"
+              loading="lazy"
+              width="1600"
+              height="1000"
+            />
+          </div>
+          <div className="booking-story__body">
+            <p className="booking-story__label">Case study / {loyly.title}</p>
+            <h3 id="booking-title">Can I book a sauna for Saturday?</h3>
+            <p>
+              A date request leaves the customer waiting for a reply. For Löyly USA, I connected the
+              rental calendar to checkout so customers can see open dates, pay by card and get an
+              automatic confirmation.
+            </p>
+            <p>
+              The owners see reservations in one dashboard. A customer can book after hours
+              without waiting for someone to pick up the phone.
+            </p>
+            <a href={loyly.url} target="_blank" rel="noopener noreferrer">
+              Visit {loyly.title} ↗
+            </a>
+          </div>
+        </article>
+      )}
     </section>
   );
 }

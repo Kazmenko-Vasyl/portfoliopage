@@ -12,8 +12,7 @@ export const SCROLL_RESPONSE = "Text me the rough version";
 /** Decorative backdrop behind the hero, sitting under the code-rain reveal. */
 export const HERO_BACKDROP = "/hero.webp";
 
-/** Background-removed portrait you land on at the end of the name portal. */
-export const PORTRAIT = "/portrait.webp";
+export const PORTRAIT = "/vasyl-portrait.jpg";
 
 export interface Project {
   index: string;
@@ -31,8 +30,8 @@ export const PROJECTS: Project[] = [
     index: "001",
     title: "Woodi Bed",
     description:
-      "A Philadelphia woodworking studio that needed a storefront worthy of the craft. A product catalogue they add to themselves, a quarter-second load, and room to grow without a redesign.",
-    tags: ["online store", "product catalogue", "fast"],
+      "A Philadelphia woodworking studio can now publish a new design as soon as it leaves the workshop. I built a storefront with a catalog the team can update themselves.",
+    tags: ["online store", "product catalog", "self-service"],
     url: "https://woodi-bed.com/",
     shot: "/work-woodi.webp",
   },
@@ -41,7 +40,7 @@ export const PROJECTS: Project[] = [
     title: "Löyly USA",
     shortTitle: "Löyly",
     description:
-      "A rental business that lives or dies on bookings. Real availability, card payments, automatic confirmations, and an admin area the owners run it from — a booking platform, not a page with a form on it.",
+      "I built a booking system for a mobile sauna rental business. Customers can reserve a date and pay online. The owners manage those reservations in one place.",
     tags: ["booking platform", "payments", "admin area"],
     url: "https://www.loylyusa.com/",
     shot: "/work-loyly.webp",
@@ -51,7 +50,7 @@ export const PROJECTS: Project[] = [
     title: "Marchuk Law",
     shortTitle: "Marchuk",
     description:
-      "A law firm where trust is the entire pitch. Plain structure, credible design, and two clicks from visitor to booked consultation.",
+      "Someone looking for a lawyer needs to know whether the firm handles their case. I organized the site around practice areas and made it easy to request a consultation.",
     tags: ["lead generation", "local search"],
     url: "https://www.marchuklaw.com/",
     shot: "/work-marchuk.webp",
@@ -135,8 +134,13 @@ export const FACTS: { label: string; value: string }[] = [
 export const PHONE = "267-902-9839";
 /** tel: links need the digits only, with country code. */
 export const PHONE_HREF = "tel:+12679029839";
+export const SMS_HREF = PHONE_HREF.replace(/^tel:/, "sms:");
+
+// Manually verified from the Google Business Profile on 2026-12-21.
+export const GOOGLE_REVIEWS = { rating: 5, count: 6 };
 
 export const CONTACT = {
+  google: "https://share.google/4JfkUXCfzfy0hdPRQ",
   email: "kazmenkodevsolution@gmail.com",
   github: "https://github.com/Kazmenko-Vasyl",
   linkedin: "https://www.linkedin.com/in/vasyl-kazmenko-4172ab1a6/",

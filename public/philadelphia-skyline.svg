@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="226 -8 354 284" fill="none" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="glass">
+      <stop stop-color="#bbeeff"/>
+      <stop offset=".38" stop-color="#faffff"/>
+      <stop offset="1" stop-color="#d5d5ff"/>
+    </linearGradient>
+    <linearGradient id="shade">
+      <stop stop-color="#9482ee"/>
+      <stop offset=".52" stop-color="#e9d8ff"/>
+      <stop offset="1" stop-color="#fab7e8"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#10cfff"/>
+      <stop offset=".62" stop-color="#5462ef"/>
+      <stop offset="1" stop-color="#da5ec9"/>
+    </linearGradient>
+    <linearGradient id="rose">
+      <stop stop-color="#f7c5ff"/>
+      <stop offset=".44" stop-color="#fff8fb"/>
+      <stop offset="1" stop-color="#ffb1df"/>
+    </linearGradient>
+    <radialGradient id="bloom">
+      <stop stop-color="#ff5ebc" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#fcd4ff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="panes" width="5" height="6" patternUnits="userSpaceOnUse" patternTransform="skewY(-6)">
+      <path d="M0 0h5M0 2h5M1 0v6M3 2v4" stroke="#7669d1" stroke-width=".36"/>
+      <path d="M2 2.6h3" stroke="white"/>
+    </pattern>
+    <pattern id="side" width="3" height="6" patternUnits="userSpaceOnUse" patternTransform="skewY(25)">
+      <path d="M0 0h3M0 2h3M1 0v6" stroke="#7641b8" stroke-width=".5"/>
+    </pattern>
+    <g id="spire">
+      <path d="M401 55l-4 14h9z" fill="white" stroke="#8a78e5" stroke-width=".6"/>
+      <path d="M401 55V24m-1 31V40m2 15V40" stroke="#8076d2" stroke-width=".65"/>
+      <circle cx="401" cy="24" r="12" fill="url(#bloom)"/>
+      <circle cx="401" cy="24" r="1.7" fill="#ff388c"/>
+    </g>
+    <path id="front" d="M370 124l7-8 19-19 20 18v165h-46z"/>
+    <path id="flank" d="M416 115l8-15 3 19 5-7 6 15v153h-22z"/>
+    <g id="tower">
+      <path d="M388 91V81l11-14 10 10 3-6 4 23zM381 108V98l17-16 14 12 5-9 5 30z" fill="url(#glass)" stroke="url(#edge)" stroke-width=".85"/>
+      <path d="M399 67l10 10v11l-10-6zM412 71l4 16-4 7zM398 82l14 12v17l-14-13zM417 85l5 20-5 9z" fill="url(#shade)"/>
+      <path d="M388 81l11-14 10 10 3-6M381 98l17-16 14 12 5-9" stroke="url(#edge)" stroke-width="1.3"/>
+      <use href="#front" fill="url(#glass)"/>
+      <use href="#front" fill="url(#panes)" opacity=".65"/>
+      <use href="#flank" fill="url(#shade)"/>
+      <use href="#flank" fill="url(#side)" opacity=".68"/>
+      <path d="M370 270V124l26-27 20 18 8-15 3 19 5-7 6 15v143M416 115v160M427 119v156" stroke="url(#edge)" stroke-width="1"/>
+      <path d="M377 116v34l-8 1v115m27-169v167m14-154v38l6 4m8-52v162M377 150l33-2m-33-24 19-19 14 13m-40 61 46-4 22 9m-68 3 46-4 22 9" stroke="#6865cf" stroke-width=".55"/>
+      <path d="M378 117l18-19 19 18m2 1 7-15" stroke="white" stroke-width="2"/>
+      <path d="M377 116l19-19 20 18 8-15" stroke="url(#edge)" stroke-width="1.55"/>
+    </g>
+  </defs>
+  <ellipse cx="487" cy="162" rx="93" ry="110" fill="url(#bloom)"/>
+  <!-- Comcast Technology Center, with its illuminated lantern and offset spine. -->
+  <g stroke-width=".8">
+    <path d="M265 36V3h9v33" fill="#fffaff" stroke="#ef80c9"/>
+    <path d="M266 8h7m-7 5h7m-7 5h7m-7 5h7m-7 5h7" stroke="#ffa9da"/>
+    <path d="M263 245V36l12-1 5 3v16l45-2 9 5v188" fill="url(#glass)" stroke="url(#edge)"/>
+    <path d="M263 36l12-1v210h-12zM325 52l9 5v188h-9z" fill="url(#shade)" stroke="#8977d9"/>
+    <path d="M275 54l50-2v192h-50z" fill="url(#panes)" opacity=".72"/>
+    <path d="M275 35l5 3v16m-5 0 50-2m-50 18 50-3m-50 5 50-3m-50 44 50-4m-50 9 50-4m-50 41 50-5m-50 11 50-5m-50 32 50-5" stroke="url(#edge)"/>
+    <path d="M267 37v186m4-185v184m9-165v155m39-158v161" stroke="#fff"/>
+    <path d="M263 135l12 11 18 32v65h-30z" fill="#7aa8ef" opacity=".28"/>
+  </g>
+  <!-- Comcast Center's glazed crown rises behind Liberty Place. -->
+  <g stroke-width=".85">
+    <path d="M408 245V46l49-2 14 6v195" fill="url(#glass)" stroke="url(#edge)"/>
+    <path d="M457 44l14 6v195h-14z" fill="url(#shade)"/>
+    <path d="M408 46l49-2v201h-49z" fill="url(#panes)" opacity=".55"/>
+    <path d="M457 44l14 6v195h-14z" fill="url(#side)" opacity=".55"/>
+    <path d="M408 46l49-2 14 6m-63 2 49-2 14 6m-63 21 49-3 14 6m-14-36v196m-41-193v180m35-181v184" stroke="url(#edge)"/>
+    <path d="M419 79l30-2v55l-30 3z" fill="#fff" opacity=".74" stroke="#ac9de6"/>
+    <path d="M409 48l47-2" stroke="#fff" stroke-width="2"/>
+  </g>
+  <use href="#spire"/>
+  <use href="#tower"/>
+  <g transform="translate(508 111) scale(.78 .83) translate(-399 -67)">
+    <path d="M399 67V44" stroke="#c05fbd"/>
+    <circle cx="399" cy="44" r="2" fill="#ff3997"/>
+    <use href="#tower"/>
+    <use href="#front" fill="url(#rose)" opacity=".62"/>
+    <path d="M388 81l11-14 10 10 3-6M381 98l17-16 14 12 5-9M370 124l26-27 20 18 8-15M416 115v148" stroke="#ff49a9" stroke-width="1.8"/>
+  </g>
+  <path d="M332 276v-87l34-4 18 7v84m59 0v-68l23-5 11 3v70m42 0v-49l21-3 12 4v48" fill="url(#glass)" stroke="#bbb1f6"/>
+  <path d="M332 189l34-4v91h-34zm111 19 23-5v73h-23zm76 19 21-3v52h-21z" fill="url(#panes)"/>
+</svg>

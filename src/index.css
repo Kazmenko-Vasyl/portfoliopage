@@ -17,6 +17,15 @@
      --text-faintest any more; it was 2.4:1 in the footer. */
   --text-faint: #6e6e67;
   --accent: #c8ff3d;
+  --neon-pink: #ff57b9;
+  --violet: #8755df;
+  --cyan: #57d9ff;
+  --midnight: #190f28;
+  --spectrum: linear-gradient(110deg, var(--cyan), var(--violet) 48%, var(--neon-pink));
+  --night-sky:
+    radial-gradient(ellipse at 0% 100%, #ff57b94d, transparent 52%),
+    radial-gradient(ellipse at 90% 0%, #8755df55, transparent 56%),
+    var(--midnight);
   /* Darkened accent for text and hairlines — #c8ff3d itself fails contrast
      on white, so it stays a *fill* color and this takes over as a *foreground*
      color (eyebrows, indices, arrows, link hover). */
